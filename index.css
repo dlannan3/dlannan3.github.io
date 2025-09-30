@@ -1,0 +1,14 @@
+body{
+    background-color:red;
+}
+button{
+    width:75px;
+    height:75px;
+    font-size:12pt;
+    text-align:center
+}
+
+.current{
+    background-color: rgb(75,75,255);
+    color:white;
+}
