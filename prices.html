@@ -1,15 +1,84 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <link rel="stylesheet" href="index.css">
+        <meta charset="UTF-8">
         <link rel="icon" href="Favicon.png">
-        <title>Prices</title>
+        <title>Pricing</title>
     </head>
     <body>
-        <a href="index.html"><button>Home</button></a>
-        <a href="about.html"><button>About</button></a>
-        <a href="prices.html"><button class="current">Prices</button></a>
-        <a href="reviews.html"><button>Reviews</button></a>
-        <a href="gallery.html"><button>Gallery</button></a>
+        <header>
+            <button onclick="location.href='index.html'">Home</button>
+            <button onclick="location.href='about.html'">About</button>
+            <button onclick="location.href='prices.html'" class="current">Prices</button>
+            <button onclick="location.href='reviews.html'">Reviews</button>
+            <button onclick="location.href='gallery.html'">Gallery</button>
+            <h1 style="color:yellow; padding-left:5px;">Lannan Towing</h1>
+        </header>
+        <form id="towForm">
+            <fieldset>
+                <legend>Car Information</legend>
+                <label>Current address</label><br>
+                <input type="text" id="addressAt" placeholder="123 Sesame St" required><br>
+                <label>End address</label><br>
+                <input type="text" id="addressGoing" placeholder="456 Sesame St" required><br>
+                <label>Car Year</label><br>
+                <input type="text" id="year" placeholder="2025" required><br>
+                <label>Car Make and Model</label><br>
+                <input type="text" id="make" placeholder="Ford Focus" required><br>
+                <label>Identify any Marks or Scratches on the car</label><br>
+                <textarea id="marks" name="marks" placeholder="Scratch on the back passenger door"></textarea><br>
+                <label>License Plate</label><br>
+                <input type="text" id="tags" placeholder="AAA000" required><br>
+                <label>Possible identifiers for the vehicle</label><br>
+                <textarea id="identifiers" name="identifiers" placeholder="Orange hat in the back window"></textarea><br>
+            </fieldset>
+            <br>
+            <fieldset>
+                <legend>Payment</legend>
+                <label>Payment Method</label><br>
+                <input type="radio" id="cash" name="payMethod" value="Cash">
+                <label for="cash">Cash</label>
+                <input type="radio" id="credit" name="payMethod" value="Credit">
+                <label for="credit">Credit</label>
+                <input type="radio" id="debit" name="payMethod" value="Debit">
+                <label for="debit">Debit</label>
+                <input type="radio" id="venmo" name="payMethod" value="Venmo">
+                <label for="venmo">Venmo</label><br>
+                <label>Receipt?</label><br>
+                <input type="radio" id="none" name="receipt" value="none">
+                <label for="none">No Receipt</label>
+                <input type="radio" id="print" name="receipt" value="print">
+                <label for="print">Print</label>
+                <input type="radio" id="email" name="receipt" value="email">
+                <label for="email">Email</label><br>
+                <label>Email</label>
+                <input type="text" id="emailBox" name="receipt" placeholder="placeholder@email.com">
+            </fieldset><br>
+            <input id="submit" type=button value="Get Estimate"/>
+        </form>
+        <p id="total">Total:</p>
+        <script>
+            function getRandomInt(min, max){
+                return Math.floor(Math.random()*(max-min))+min;
+            };
+            document.getElementById('submit').onclick = function () {
+                const car = document.getElementById('make').value;
+                const distance = getRandomInt(10,100) + getRandomInt(10,100);
+                var carPrice = 0;
+                const hookPrice = 85;
+                const perMile = 5;
+                var total = 0;
+                if(car.search("ford") >= 0){
+                    carPrice = 2500;
+                } else if(car.search("chevy") >= 0){
+                    carPrice = 1500;
+                } else {
+                    carPrice = 3000;
+                };
+                total = hookPrice + (carPrice * 0.025) + (distance * 5);
+                document.getElementById('total').textContent = total;
+            };
+        </script>
     </body>
 </html>
